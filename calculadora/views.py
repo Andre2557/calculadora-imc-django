@@ -36,3 +36,15 @@ def calcular_imc(request):
         'resultado': resultado, 
         'classificacao': classificacao
     })
+
+def texto1 (valor = None):
+    return render(valor, 'calculadora/pag1.html')
+
+def texto2 (valor0 = None):
+    return render(valor0, 'calculadora/pag2.html')
+
+def texto3 (valor1 = None):
+    return render(valor1, 'calculadora/pag3.html')
+
+def texto4 (valor2 = None):
+    return render(valor2, 'calculadora/pag4.html')

@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Temporizador</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #1e3c72, #2a5298);
+      font-family: Arial, sans-serif;
+      color: white;
+    }
+
+    h1 {
+      font-size: 60px;
+      margin-bottom: 20px;
+    }
+
+    #tempo {
+      font-size: 80px;
+      margin-bottom: 30px;
+    }
+
+    .botoes button {
+      padding: 10px 20px;
+      margin: 5px;
+      font-size: 18px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .botoes button:hover {
+      opacity: 0.8;
+    }
+
+    .iniciar { background: #4caf50; color: white; }
+    .pausar { background: #ff9800; color: white; }
+    .resetar { background: #f44336; color: white; }
+  </style>
+</head>
+<body>
+
+  <h1>Temporizador</h1>
+  <div id="tempo">00:00</div>
+
+  <div class="botoes">
+    <button class="iniciar" onclick="iniciar()">Iniciar</button>
+    <button class="pausar" onclick="pausar()">Pausar</button>
+    <button class="resetar" onclick="resetar()">Resetar</button>
+  </div>
+
+  <script>
+    let segundos = 0;
+    let intervalo = null;
+
+    function atualizarTela() {
+      let min = Math.floor(segundos / 60);
+      let seg = segundos % 60;
+
+      document.getElementById("tempo").innerText =
+        String(min).padStart(2, '0') + ":" +
+        String(seg).padStart(2, '0');
+    }
+
+    function iniciar() {
+      if (intervalo) return;
+      intervalo = setInterval(() => {
+        segundos++;
+        atualizarTela();
+      }, 1000);
+    }
+
+    function pausar() {
+      clearInterval(intervalo);
+      intervalo = null;
+    }
+
+    function resetar() {
+      pausar();
+      segundos = 0;
+      atualizarTela();
+    }
+  </script>
+
+</body>
+</html>
